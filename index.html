@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Lex Quiz Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b, #09090b);
+            color: #f4f4f5;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lang-btn {
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: #8b5cf6;
+            color: #ddd6fe;
+        }
+    </style>
+</head>
+
+<body class="p-4 sm:p-8">
+    <div class="max-w-3xl mx-auto">
+        <!-- Language Toggle -->
+        <div class="flex justify-end mb-8 sticky top-4 z-50">
+            <div class="glass-card p-1 flex gap-1">
+                <button onclick="setLanguage('en')" id="btn-en"
+                    class="lang-btn px-4 py-2 rounded-lg text-sm font-medium active">English</button>
+                <button onclick="setLanguage('es')" id="btn-es"
+                    class="lang-btn px-4 py-2 rounded-lg text-sm font-medium">Español</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold gradient-text mb-4" id="title">Privacy Policy</h1>
+            <p class="text-zinc-400" id="last-updated">Last updated: January 2026</p>
+        </header>
+
+        <main class="space-y-6">
+            <!-- Intro -->
+            <section class="glass-card p-6">
+                <p id="intro-text">LexQuiz Master is a legal education quiz application. Your privacy is important to
+                    us. This policy explains our data practices.</p>
+            </section>
+
+            <!-- Sections Container -->
+            <div id="content-sections" class="space-y-6">
+                <!-- Dynamically populated -->
+            </div>
+        </main>
+
+        <footer class="mt-16 text-center text-zinc-500 text-sm pb-8">
+            <p>&copy; 2026 Lex Quiz Master. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const content = {
+            en: {
+                title: "Privacy Policy",
+                lastUpdated: "Last updated: January 2026",
+                intro: "LexQuiz Master is a legal education quiz application. Your privacy is important to us. This policy explains our data practices.",
+                sections: [
+                    {
+                        title: "Data Collection",
+                        content: "LexQuiz Master does NOT collect, store, or transmit any personally identifiable information (PII). The app operates entirely on your device without requiring registration, login, or any form of account creation.",
+                        accent: "border-green-500/30"
+                    },
+                    {
+                        title: "Local Storage",
+                        content: "The app stores preferences like language, timer settings, and accessibility options locally on your device only. This data never leaves your device and is not transmitted to any server.",
+                        accent: "border-blue-500/30"
+                    },
+                    {
+                        title: "Third-Party Services",
+                        content: "The app integrates with Unity Ads for monetization. These services may collect standardized advertising identifiers for ad delivery. Aside from this, the app does not make external API calls.",
+                        accent: "border-purple-500/30"
+                    },
+                    {
+                        title: "Donations",
+                        content: "Payments made via external platforms (PayPal, Binance) are handled independently by those services. We do not collect or store any financial data.",
+                        accent: "border-red-500/30"
+                    },
+                    {
+                        title: "Contact",
+                        content: "If you have questions, please reach out via the official website provided in the application settings.",
+                        accent: "border-zinc-500/30"
+                    }
+                ]
+            },
+            es: {
+                title: "Política de Privacidad",
+                lastUpdated: "Última actualización: Enero 2026",
+                intro: "LexQuiz Master es una aplicación de quiz sobre educación legal. Tu privacidad es importante para nosotros. Esta política explica nuestras prácticas de datos.",
+                sections: [
+                    {
+                        title: "Recopilación de Datos",
+                        content: "LexQuiz Master NO recopila, almacena ni transmite ninguna información de identificación personal (PII). La aplicación funciona completamente en tu dispositivo sin requerir registro ni inicio de sesión.",
+                        accent: "border-green-500/30"
+                    },
+                    {
+                        title: "Almacenamiento Local",
+                        content: "La aplicación almacena preferencias como el idioma y la configuración localmente solo en tu dispositivo. Estos datos nunca salen de tu smartphone.",
+                        accent: "border-blue-500/30"
+                    },
+                    {
+                        title: "Servicios de Terceros",
+                        content: "La aplicación utiliza Unity Ads para monetización. Estos servicios pueden recopilar identificadores de publicidad estándar. Fuera de esto, la app no realiza llamadas externas.",
+                        accent: "border-purple-500/30"
+                    },
+                    {
+                        title: "Donaciones",
+                        content: "Los pagos realizados mediante plataformas externas (PayPal, Binance) son gestionados por dichos servicios. No recopilamos datos financieros.",
+                        accent: "border-red-500/30"
+                    },
+                    {
+                        title: "Contacto",
+                        content: "Si tiene dudas, puede contactarnos a través del sitio web oficial proporcionado en los ajustes de la app.",
+                        accent: "border-zinc-500/30"
+                    }
+                ]
+            }
+        };
+
+        function setLanguage(lang) {
+            const data = content[lang];
+            document.getElementById('title').textContent = data.title;
+            document.getElementById('last-updated').textContent = data.lastUpdated;
+            document.getElementById('intro-text').textContent = data.intro;
+
+            // Buttons
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+
+            // Render Sections
+            const container = document.getElementById('content-sections');
+            container.innerHTML = data.sections.map(s => `
+                <div class="glass-card p-6 border-l-4 ${s.accent}">
+                    <h2 class="text-xl font-semibold mb-2 text-zinc-100">${s.title}</h2>
+                    <p class="text-zinc-400 leading-relaxed text-sm sm:text-base">${s.content}</p>
+                </div>
+            `).join('');
+
+            localStorage.setItem('preferred-lang', lang);
+        }
+
+        // Initialize with English or saved preference
+        const savedLang = localStorage.getItem('preferred-lang') || 'en';
+        setLanguage(savedLang);
+    </script>
+</body>
+
+</html>
